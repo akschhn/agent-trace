@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Agent Trace</title>
+    <meta
+      name="description"
+      content="See what a Claude Code session cost, where the time went, and what went wrong. Runs in your browser."
+    />
+    <link rel="stylesheet" href="src/style.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <h1>Agent Trace</h1>
+      <label class="switch"><input type="checkbox" id="hide-text" /><span></span>Hide text</label>
+      <button type="button" id="open-sample">View sample</button>
+      <button type="button" id="open-file" class="primary">Open session file</button>
+      <input type="file" id="file" accept=".jsonl" hidden />
+    </header>
+    <p class="where">
+      Open a Claude Code session, or drop one anywhere on this page. Sessions are in <code>~/.claude/projects</code>
+      <button type="button" id="copy-path" class="link">Copy path</button
+      ><span id="mac-hint" hidden
+        >In the file window, press <kbd>Cmd</kbd> <kbd>Shift</kbd> <kbd>G</kbd> and paste it.</span
+      >
+      Your file stays in this tab: the page cannot make network requests.
+    </p>
+    <p id="message" role="status" hidden></p>
+
+    <main id="main" hidden>
+      <section class="answer">
+        <p id="session-name"></p>
+        <h2 id="headline"></h2>
+        <p id="facts"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="chart-title">
+        <div class="panel-head">
+          <h3 id="chart-title">Every turn in order</h3>
+          <fieldset class="toggle">
+            <legend>Show turns by</legend>
+            <label><input type="radio" name="measure" value="cost" checked /><span>Cost</span></label>
+            <label><input type="radio" name="measure" value="time" /><span>Time</span></label>
+          </fieldset>
+        </div>
+        <div id="legend"></div>
+        <div class="plot">
+          <div id="scale" aria-hidden="true"></div>
+          <div
+            id="chart"
+            role="group"
+            aria-label="Turns. Use the left and right arrow keys to move between them."
+          ></div>
+        </div>
+      </section>
+
+      <div class="split">
+        <section class="panel">
+          <div class="tabs" role="tablist" aria-label="Overview">
+            <button type="button" role="tab" id="tab-findings" aria-controls="overview" data-tab="findings">
+              What stood out
+            </button>
+            <button type="button" role="tab" id="tab-turns" aria-controls="overview" data-tab="turns">Turns</button>
+            <button type="button" role="tab" id="tab-models" aria-controls="overview" data-tab="models">
+              Models and tokens
+            </button>
+          </div>
+          <div id="overview" role="tabpanel"></div>
+        </section>
+        <section class="panel" aria-labelledby="steps-title">
+          <div class="panel-head">
+            <h3 id="steps-title"></h3>
+            <div class="turn-buttons" id="turn-buttons">
+              <button type="button" id="previous">Previous</button><button type="button" id="next">Next</button>
+            </div>
+          </div>
+          <p id="steps-note"></p>
+          <div id="steps"></div>
+        </section>
+      </div>
+      <p class="cost-note" id="cost-note"></p>
+    </main>
+    <div id="drop" hidden><p>Drop the session file to open it</p></div>
+    <div id="tip" role="tooltip" hidden></div>
+    <script src="src/prices.js"></script>
+    <script src="src/session.js"></script>
+    <script src="src/findings.js"></script>
+    <script src="src/analyse.js"></script>
+    <script src="src/sample.js"></script>
+    <script src="src/format.js"></script>
+    <script src="src/app.js"></script>
+  </body>
+</html>

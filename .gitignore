@@ -1,0 +1,5 @@
+# Session files can contain private code and credentials. Never commit them.
+*.jsonl
+
+node_modules/
+.DS_Store
